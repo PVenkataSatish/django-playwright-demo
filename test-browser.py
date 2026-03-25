@@ -1,14 +1,28 @@
 from playwright.sync_api import sync_playwright
 
-with sync_playwright() as p:
-    
-    browser = p.chromium.launch(headless=False)
-    page = browser.new_page()
+def test_homepage():
 
-    page.goto("http://127.0.0.1:8000")
+    with sync_playwright() as p:
 
-    text = page.text_content("body")
+        browser = p.chromium.launch(headless=False)
+        page = browser.new_page()
 
-    print("Page content:", text)
+        print("Opening Django website...")
 
-    browser.close()
+        page.goto("http://127.0.0.1:8000")
+
+        page.wait_for_load_state("load")
+
+        content = page.text_content("body")
+
+        print("Page content:", content)
+
+        if "Django + Playwright Demo Working" in content:
+            print("TEST PASSED: Homepage loaded successfully")
+        else:
+            print("TEST FAILED")
+
+        browser.close()
+
+
+test_homepage()
